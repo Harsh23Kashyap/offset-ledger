@@ -1,0 +1,8 @@
+{
+  "PROTOCOL.md": "3ece0472ade195af94a0c5b86661dd71bda76f148fcbd2b1e82285094d999538",
+  "scripts/collect.py": "3810ff484635bbb627a11f4609dde17a9583b22be4811b8378c39252192a40d3",
+  "scripts/check.py": "ca014d7c7973a3eb846870d000c520eaf571c0d7025c4573ed9fd3746a939b2a",
+  "analysis/study.json": "261793b7a3470eea1d060b4a3bf426a663430a6426b34f00cfaad25a6f333500",
+  "analysis/invalid-inputs.json": "e9b6ea29964d9978864c627197511d9f0137becd30a889eea6de151a8d85ed7e",
+  "analysis/VALIDATION.json": "249e1edf5589acb102e2fbbd862f8c6319855d248774df25e038b3a100418ae6"
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "name": "missing offset",
+    "direction": "unavailable"
+  },
+  {
+    "name": "missing age",
+    "direction": "unavailable"
+  },
+  {
+    "name": "unknown drift",
+    "direction": "unavailable"
+  },
+  {
+    "name": "negative age",
+    "direction": "unavailable"
+  },
+  {
+    "name": "negative measurement",
+    "direction": "unavailable"
+  },
+  {
+    "name": "negative drift",
+    "direction": "unavailable"
+  },
+  {
+    "name": "nonfinite gap",
+    "direction": "unavailable"
+  }
+]

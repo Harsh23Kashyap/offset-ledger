@@ -1,0 +1,51 @@
+{
+  "pass": true,
+  "cases": 1008,
+  "worlds": 9072,
+  "all_bounds_and_outcomes_independently_checked": true,
+  "summary": {
+    "cases": 1008,
+    "worlds": 9072,
+    "control_disagreements": 0,
+    "methods": {
+      "raw": {
+        "decisions": 864,
+        "unsafe_cases": 384,
+        "world_errors": 1976
+      },
+      "point": {
+        "decisions": 936,
+        "unsafe_cases": 298,
+        "world_errors": 988
+      },
+      "certificate": {
+        "decisions": 638,
+        "unsafe_cases": 0,
+        "world_errors": 0
+      },
+      "interval_control": {
+        "decisions": 638,
+        "unsafe_cases": 0,
+        "world_errors": 0
+      }
+    },
+    "age_groups": {
+      "[0, 0]": {
+        "cases": 252,
+        "certified": 210
+      },
+      "[1, 1]": {
+        "cases": 252,
+        "certified": 196
+      },
+      "[10, 2]": {
+        "cases": 252,
+        "certified": 156
+      },
+      "[60, 60]": {
+        "cases": 252,
+        "certified": 76
+      }
+    }
+  }
+}
