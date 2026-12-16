@@ -17,9 +17,11 @@ function fmt(n){return String(Object.is(n,-0)?0:n);}
 function ruler(c){
  const lo=c.certificate.lower,hi=c.certificate.upper,center=c.certificate.center;
  const max=Math.max(10,Math.abs(lo),Math.abs(hi),Math.abs(c.observed_gap))*1.2;
- const x=n=>64+(n+max)/(2*max)*592;
+ const width=innerWidth<600?320:720,pad=width===320?24:64;
+ const x=n=>pad+(n+max)/(2*max)*(width-2*pad);
+ $('interval').setAttribute('viewBox',`0 0 ${width} 180`);
  let grid='';for(let i=0;i<=8;i++){const v=-max+i*max/4;grid+=`<line x1="${x(v)}" y1="24" x2="${x(v)}" y2="142" stroke="#bcb5a2" opacity=".45"/>`;}
- $('interval').innerHTML=`<title id="interval-title">Possible true event gap from ${lo} to ${hi} microseconds</title>${grid}<line x1="${x(0)}" x2="${x(0)}" y1="12" y2="150" stroke="#773e4a" stroke-width="2"/><text x="${x(0)}" y="172" text-anchor="middle" fill="currentColor" font-size="15">0: simultaneous</text><line x1="64" x2="656" y1="82" y2="82" stroke="currentColor"/><line x1="${x(lo)}" x2="${x(hi)}" y1="82" y2="82" stroke="#a97080" stroke-width="26" stroke-linecap="round"/><circle cx="${x(center)}" cy="82" r="6" fill="#302e2a"/><text x="64" y="22" fill="currentColor" font-size="15">B before A</text><text x="656" y="22" text-anchor="end" fill="currentColor" font-size="15">B after A</text><text x="${x(lo)}" y="126" text-anchor="middle" fill="currentColor" font-size="15">${lo}</text>${hi!==lo?`<text x="${x(hi)}" y="126" text-anchor="middle" fill="currentColor" font-size="15">${hi}</text>`:''}`;
+ $('interval').innerHTML=`<title id="interval-title">Possible true event gap from ${lo} to ${hi} microseconds</title>${grid}<line x1="${x(0)}" x2="${x(0)}" y1="12" y2="150" stroke="#773e4a" stroke-width="2"/><text x="${x(0)}" y="172" text-anchor="middle" fill="currentColor" font-size="15">0: simultaneous</text><line x1="${pad}" x2="${width-pad}" y1="82" y2="82" stroke="currentColor"/><line x1="${x(lo)}" x2="${x(hi)}" y1="82" y2="82" stroke="#a97080" stroke-width="26" stroke-linecap="round"/><circle cx="${x(center)}" cy="82" r="6" fill="#302e2a"/><text x="${pad}" y="22" fill="currentColor" font-size="15">B before A</text><text x="${width-pad}" y="22" text-anchor="end" fill="currentColor" font-size="15">B after A</text><text x="${x(lo)}" y="126" text-anchor="middle" fill="currentColor" font-size="15">${lo}</text>${hi!==lo?`<text x="${x(hi)}" y="126" text-anchor="middle" fill="currentColor" font-size="15">${hi}</text>`:''}`;
  $('interval-text').textContent=`True gap ∈ [${lo}, ${hi}] µs. Corrected center ${center} µs; combined uncertainty radius ${c.certificate.radius} µs.`;
 }
 function render(){
@@ -68,3 +70,5 @@ document.addEventListener('study:restore',()=>{if(restoring)return;restoring=tru
 $('hero-grid').innerHTML=Array.from({length:22},(_,i)=>`<line x1="${24+i*20}" y1="55" x2="${24+i*20}" y2="218"/>`).join('');
 $('age-chart').innerHTML=Object.entries({'0 / 0':210,'1 / 1':196,'10 / 2':156,'60 / 60':76}).map(([a,n])=>`<div class="bar-row"><span>${a}s</span><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:${n/252*100}%"></div></div><span>${n} /252</span></div>`).join('');
 load();
+
+addEventListener('resize',()=>{if(data)ruler(current());});
