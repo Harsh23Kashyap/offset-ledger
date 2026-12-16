@@ -72,3 +72,8 @@ $('age-chart').innerHTML=Object.entries({'0 / 0':210,'1 / 1':196,'10 / 2':156,'6
 load();
 
 addEventListener('resize',()=>{if(data)ruler(current());});
+
+let editorNote='';
+document.addEventListener('click',e=>{if(e.target.closest('#edit-btn'))editorNote=$('review-note')?.value||'';},true);
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='e')editorNote=$('review-note')?.value||'';},true);
+document.addEventListener('study:restore',()=>{if($('review-note'))$('review-note').value=editorNote;});
