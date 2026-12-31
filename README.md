@@ -1,5 +1,7 @@
 # Offset Ledger
 
+[Study website](https://harsh23kashyap.github.io/offset-ledger/)
+
 An event-order review application inspired by EtherTime. Inspect whether two observed device timestamps retain their order under explicit clock-error, drift and sample-age bounds.
 
 This is a separate authored finite diagnostic, not a replay of EtherTime traces, a reproduction of its hardware evaluation, or a new synchronization algorithm. All 202 released baseline objects were Git LFS pointers; actual pinned payload access failed (media 404; LFS disabled 403). See analysis/ACQUISITION_FAILURE.json.
